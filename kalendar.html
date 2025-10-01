@@ -1,0 +1,418 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Календар 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <style>
+    body {
+      margin: 30px 0px 0px 0px;
+      padding: 0;
+      background: #000;
+      font-family: Arial, sans-serif;
+			/*background: #232C29;        фон календарного блока */
+ 
+    }
+.calendar-wrapper {
+  position: relative;
+  width: 950px;       /* 👉 фиксированная ширина всего календаря */
+  min-height: 1600px; /* 👉 фиксированная высота */
+  margin: 0 auto;
+  background: #232C29; /* фон под весь календарь */
+  border: 2px solid #444; /* 👉 рамка по периметру */
+  overflow: hidden;   /* обрезаем всё, что вылезает */
+  box-shadow: 0 0 25px rgba(0,0,0,0.8); /* эффект отрыва от фона */
+  border-radius: 20px;       /* закругленные углы */
+	@media (max-width: 600px) {
+  .calendar-wrapper {
+    min-height: calc(1700px + 25px); /* удлинили на 15px только на моб */
+  }
+}
+
+  
+}
+    .calendar-wrapper img.bg {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: scale(1.2); /* 👉 увеличиваем лошадь */
+      transform-origin: top center; /* масштабировать от верха */
+    }
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 40px;
+      width: 280px;
+    }
+    .logo img {
+      width: 100%;
+      height: auto;
+    }
+    .title {
+      position: absolute;
+      top: 770px; /* опустил ниже, чтобы не врезалось в гриву */
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 46px;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 0 6px #000;
+      white-space: nowrap;
+    }
+    .grid {
+   position: relative; /* было absolute */
+  margin: 210px auto 0 auto; /* ⬅️ отступ сверху */
+  width: 95%;
+  max-width: 1100px;
+	 
+    }
+    .grid img {
+      width: 100%;
+      height: auto;
+      transform: scale(0.8); /* увеличиваем календарь */
+      transform-origin: top center;
+    }
+    .qr {
+      position: absolute;
+      right: 40px;
+      top: 600px;
+      width: 120px;
+			background: #ffffff83;
+    }
+    .qr img {
+      width: 100%;
+      height: auto;
+    }
+    .footer {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #ffffff;
+      line-height: 1.4em;
+			@media (max-width:$md3+px){
+				  bottom: 5px;
+			}
+    }
+    .footer .slogan {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .footer .site {
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+		  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ff9933;
+  }
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.month {
+  border: 1px solid #555;
+  padding: 8px;
+  background: #2e3633;
+  border-radius: 6px;
+}
+.month h3 {
+  text-align: center;
+  margin: 5px 0 8px;
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 0 0 19px #000; /* лёгкая тень для читаемости */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 12px;
+}
+th {
+  color: #ff9933;
+  padding: 4px;
+}
+td {
+  padding: 3px;
+}
+.weekend {
+  color: #e74c3c;
+  font-weight: bold;
+}
+.holiday {
+  background: #27ae60;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 3px;
+  padding: 2px 6px;
+  display: inline-block;
+  min-width: 20px;
+  text-align: center;
+}
+.calendar-legend {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #fff;
+  line-height: 1.6em;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.calendar-legend .weekend {
+  color: #e74c3c;
+  font-weight: bold;
+}
+.calendar-legend .holiday {
+  background: #27ae60;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+.calendar-legend {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #fff;
+  line-height: 1.6em;
+}
+
+
+/* планшеты */
+@media (max-width: 1024px) {
+  .month h3 {
+    font-size: 14px;   /* уменьшили название месяца */
+  }
+  .calendar-legend {
+    font-size: 12px;   /* уменьшили подпись под календарём */
+  }
+  .title {
+    font-size: 28px;   /* сам большой заголовок */
+  }
+}
+
+/* мобильные */
+@media (max-width: 600px) {
+  .month h3 {
+    font-size: 12px;   /* ещё меньше название месяца */
+  }
+  .calendar-legend {
+    font-size: 11px;   /* компактная легенда */
+    line-height: 1.4em;
+  }
+  .title {
+    font-size: 22px;   /* заголовок "2026 Рік..." */
+  }
+}
+
+  </style>
+
+  <div class="calendar-wrapper">
+    <!-- Фон (лошадь увеличена) -->
+    <img src="img/01.png" alt="Lavita 2026" class="bg">
+
+    <!-- Логотип -->
+    <div class="logo">
+      <img src="img/logo.png" alt="Lavita Logo">
+    </div>
+
+    <!-- Заголовок -->
+    <div class="title">2026 Рік червоного вогняного коня</div>
+
+<!-- Сетка -->
+<div class="grid">
+  <div class="calendar">
+
+    <!-- ===== СІЧЕНЬ ===== -->
+    <div class="month">
+      <h3>Січень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td></td><td></td><td></td><td><span class="holiday">1</span></td><td>2</td><td class="weekend">3</td><td class="weekend">4</td></tr>
+        <tr><td>5</td><td>6</td><td><span class="holiday">7</span></td><td>8</td><td>9</td><td class="weekend">10</td><td class="weekend">11</td></tr>
+        <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td class="weekend">17</td><td class="weekend">18</td></tr>
+        <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td class="weekend">24</td><td class="weekend">25</td></tr>
+        <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td class="weekend">31</td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== ЛЮТИЙ ===== -->
+    <div class="month">
+      <h3>Лютий</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td class="weekend">1</td><td class="weekend">2</td></tr>
+        <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td class="weekend">8</td><td class="weekend">9</td></tr>
+        <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td class="weekend">15</td><td class="weekend">16</td></tr>
+        <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td class="weekend">22</td><td class="weekend">23</td></tr>
+        <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== БЕРЕЗЕНЬ ===== -->
+    <div class="month">
+      <h3>Березень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td class="weekend">6</td><td class="weekend">7</td></tr>
+        <tr><td><span class="holiday">8</span></td><td>9</td><td>10</td><td>11</td><td>12</td><td class="weekend">13</td><td class="weekend">14</td></tr>
+        <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td class="weekend">20</td><td class="weekend">21</td></tr>
+        <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td class="weekend">27</td><td class="weekend">28</td></tr>
+        <tr><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== КВІТЕНЬ ===== -->
+    <div class="month">
+      <h3>Квітень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td class="weekend">4</td><td class="weekend">5</td></tr>
+        <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td class="weekend">11</td><td class="weekend">12</td></tr>
+        <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td class="weekend">18</td><td class="weekend">19</td></tr>
+        <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td class="weekend">25</td><td class="weekend">26</td></tr>
+        <tr><td>27</td><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== ТРАВЕНЬ ===== -->
+    <div class="month">
+      <h3>Травень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td></td><td></td><td></td><td></td><td><span class="holiday">1</span></td><td class="weekend">2</td><td class="weekend">3</td></tr>
+        <tr><td>4</td><td><span class="holiday">5</span></td><td>6</td><td>7</td><td>8</td><td class="weekend"><span class="holiday">9</span></td><td class="weekend">10</td></tr>
+        <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td class="weekend">16</td><td class="weekend">17</td></tr>
+        <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td class="weekend">23</td><td class="weekend">24</td></tr>
+        <tr><td>25</td><td>26</td><td>27</td><td><span class="holiday">28</span></td><td>29</td><td class="weekend">30</td><td class="weekend">31</td></tr>
+      </table>
+    </div>
+
+    <!-- ===== ЧЕРВЕНЬ ===== -->
+    <div class="month">
+      <h3>Червень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td class="weekend">6</td><td class="weekend">7</td></tr>
+        <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td class="weekend">13</td><td class="weekend">14</td></tr>
+        <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td class="weekend">20</td><td class="weekend">21</td></tr>
+        <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td class="weekend">27</td><td class="weekend"><span class="holiday">28</span></td></tr>
+        <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== ЛИПЕНЬ ===== -->
+    <div class="month">
+      <h3>Липень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td class="weekend">4</td><td class="weekend">5</td></tr>
+        <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td class="weekend">11</td><td class="weekend">12</td></tr>
+        <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td class="weekend">18</td><td class="weekend">19</td></tr>
+        <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td class="weekend">25</td><td class="weekend">26</td></tr>
+        <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== СЕРПЕНЬ ===== -->
+    <div class="month">
+      <h3>Серпень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td class="weekend">1</td><td class="weekend">2</td></tr>
+        <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td class="weekend">8</td><td class="weekend">9</td></tr>
+        <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td class="weekend">15</td><td class="weekend">16</td></tr>
+        <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td class="weekend">22</td><td class="weekend">23</td></tr>
+        <tr><td><span class="holiday">24</span></td><td>25</td><td>26</td><td>27</td><td>28</td><td class="weekend">29</td><td class="weekend">30</td></tr>
+        <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== ВЕРЕСЕНЬ ===== -->
+    <div class="month">
+      <h3>Вересень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td class="weekend">5</td><td class="weekend">6</td></tr>
+        <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td class="weekend">12</td><td class="weekend">13</td></tr>
+        <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td class="weekend">19</td><td class="weekend">20</td></tr>
+        <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td class="weekend">26</td><td class="weekend">27</td></tr>
+        <tr><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== ЖОВТЕНЬ ===== -->
+    <div class="month">
+      <h3>Жовтень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td></td><td></td><td></td><td>1</td><td>2</td><td class="weekend">3</td><td class="weekend">4</td></tr>
+        <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td class="weekend">10</td><td class="weekend">11</td></tr>
+        <tr><td>12</td><td>13</td><td><span class="holiday">14</span></td><td>15</td><td>16</td><td class="weekend">17</td><td class="weekend">18</td></tr>
+        <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td class="weekend">24</td><td class="weekend">25</td></tr>
+        <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td class="weekend">31</td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== ЛИСТОПАД ===== -->
+    <div class="month">
+      <h3>Листопад</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td class="weekend">6</td><td class="weekend">7</td></tr>
+        <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td class="weekend">13</td><td class="weekend">14</td></tr>
+        <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td class="weekend">20</td><td class="weekend">21</td></tr>
+                <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td class="weekend">27</td><td class="weekend">28</td></tr>
+        <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- ===== ГРУДЕНЬ ===== -->
+    <div class="month">
+      <h3>Грудень</h3>
+      <table>
+        <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr>
+        <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td class="weekend">4</td><td class="weekend">5</td></tr>
+        <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td class="weekend">11</td><td class="weekend">12</td></tr>
+        <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td class="weekend">18</td><td class="weekend">19</td></tr>
+        <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td class="weekend"><span class="holiday">25</span></td><td class="weekend">26</td></tr>
+        <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+      </table>
+    </div>
+
+  </div>
+
+
+<!-- Легенда под календарём -->
+<div class="calendar-legend">
+  <span class="weekend">Вихідні</span> – субота, неділя |
+  <span class="holiday">Свята</span> – 1 січня – Новий рік, 7 січня – Різдво, 
+  8 березня – Жіночий день, 1 травня – День праці, 5 травня – Великдень, 
+  9 травня – День перемоги, 28 травня – Трійця, 28 червня – День Конституції, 
+  24 серпня – День Незалежності, 14 жовтня – День захисників, 25 грудня – Різдво католицьке
+</div>
+</div>
+
+    <!-- QR -->
+    <div class="qr">
+      <img src="img/QR.png" alt="QR Lavita">
+    </div>
+
+    <!-- Слоган + сайт -->
+    <div class="footer">
+      <div class="slogan">LAVITA – Драйв сили Контроль дороги</div>
+      <div class="site">lavita.ua</div>
+    </div>
+  </div>
+</body>
